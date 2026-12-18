@@ -1,2 +1,6 @@
 config.json
-current_ip.txt
+cached_ip.txt
+logs/
+venv/
+__pycache__/
+*.pyc

@@ -1,6 +1,6 @@
 # Cloudflare DDNS
 
-This project sets up a cron job that runs the `dns_updater.py` script every 30 minutes to check and update the DNS record if the public IP address has changed.
+This project sets up a cron job that runs the `dns_updater.py` script every 5 minutes to check and update the DNS record if the public IP address has changed.
 
 This script uses the [Cloudflare API](https://developers.cloudflare.com/api/operations/dns-records-for-a-zone-update-dns-record) to update a dynamic IP address for a specified DNS record.
 
@@ -19,10 +19,10 @@ This script uses the [Cloudflare API](https://developers.cloudflare.com/api/oper
     cd cloudflare-ddns
     ```
 
-2. Rename `config.example.json` to `config.json`:
+2. Copy `config.example.json` to `config.json`:
 
     ```sh
-    mv config.example.json config.json
+    cp config.example.json config.json
     ```
 
 3. Edit the `config.json` file and fill in your Cloudflare API token, zone ID, and record name:
@@ -38,7 +38,7 @@ This script uses the [Cloudflare API](https://developers.cloudflare.com/api/oper
 4. Run `setup.sh` to register script in cron
 
     ```sh
-    sh setup.sh
+    ./setup.sh
     ```
 
     If you need to change the directory location, make sure to update the cron job accordingly.  
@@ -50,7 +50,7 @@ This script uses the [Cloudflare API](https://developers.cloudflare.com/api/oper
 
 - `config.example.json`: Config file with empty Cloudflare credentials.
 
-- `setup.sh`: Script to set up python venv, cron job and logging
+- `setup.sh`: Script to register the cron job (uses Python 3 standard library with no external dependencies)
 
 ## How to Find Your Cloudflare API Token and Zone ID
 
@@ -60,7 +60,7 @@ This script uses the [Cloudflare API](https://developers.cloudflare.com/api/oper
 
 2. Click your profile icon in the top right
 
-3. Go to "My Profile"
+3. Go to "Settings"
 
 4. Select "API Tokens" from the left sidebar
 
